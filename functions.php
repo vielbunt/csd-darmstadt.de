@@ -441,14 +441,14 @@ function csd_default_tiles() {
 	/* only shown when a tile field in the editor is empty. labels without a
 	   year on purpose, so they dont go stale */
 	return array(
-		array( 'label' => 'After Show Party', 'url' => 'https://www.csd-darmstadt.de/after-show-party-centralstation/', 'color' => 'orange', 'icon' => 'smile'    ),
-		array( 'label' => 'Motto',            'url' => 'https://www.csd-darmstadt.de/motto-2026/',                      'color' => 'purple', 'icon' => 'flag'     ),
-		array( 'label' => 'Bühnenprogramm',   'url' => 'https://www.csd-darmstadt.de/buehnenprogramm-2/',               'color' => 'green',  'icon' => 'community'),
-		array( 'label' => 'Infostände',       'url' => 'https://www.csd-darmstadt.de/infostaende/',                     'color' => 'blue',   'icon' => 'chat'     ),
-		array( 'label' => 'Fotos',            'url' => 'https://www.csd-darmstadt.de/bilder2026/',                      'color' => 'orange', 'icon' => 'camera'   ),
-		array( 'label' => 'Videos',           'url' => 'https://www.csd-darmstadt.de/videos/',                          'color' => 'ink',    'icon' => 'video'    ),
-		array( 'label' => 'Anreise',          'url' => 'https://www.csd-darmstadt.de/anreise/',                         'color' => 'green',  'icon' => 'arrow'    ),
-		array( 'label' => 'Demostrecke',      'url' => 'https://www.csd-darmstadt.de/demo-parade/',                     'color' => 'yellow', 'icon' => 'hand'     ),
+		array( 'label' => 'Fotos', 'url' => 'https://www.csd-darmstadt.de/bilder2026/', 'color' => 'orange', 'icon' => 'camera' ),
+		array( 'label' => 'Videos', 'url' => 'https://www.csd-darmstadt.de/videos/', 'color' => 'ink', 'icon' => 'video' ),
+		array( 'label' => 'Mitmachen', 'url' => 'https://www.csd-darmstadt.de/mitmachen/', 'color' => 'green', 'icon' => 'hand' ),
+		array( 'label' => 'Anmeldungen', 'url' => 'https://www.csd-darmstadt.de/anmeldungen/', 'color' => 'blue', 'icon' => 'chat' ),
+		array( 'label' => 'Sponsor*in werden', 'url' => 'https://www.csd-darmstadt.de/sponsoren/', 'color' => 'purple', 'icon' => 'heart' ),
+		array( 'label' => 'Anreise', 'url' => 'https://www.csd-darmstadt.de/anreise/', 'color' => 'yellow', 'icon' => 'arrow' ),
+		array( 'label' => 'Mottos seit 2011', 'url' => 'https://www.csd-darmstadt.de/mottos-des-csd-darmstadt/', 'color' => 'orange', 'icon' => 'flag' ),
+		array( 'label' => 'Hintergrund', 'url' => 'https://www.csd-darmstadt.de/warum-csd/', 'color' => 'green', 'icon' => 'community' ),
 	);
 }
 
