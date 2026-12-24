@@ -685,6 +685,14 @@ a:focus-visible, button:focus-visible,
 .vba-card__title a:hover { text-decoration: underline; }
 .vba-card__date { font-size: 0.75rem; font-weight: 600; color: #9a9a9e; }
 
+/* Seiten als Kacheln (inc/kacheln.php) */
+.csd-kacheln { list-style: none; margin: 16px 0 40px !important; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; }
+.csd-kachel { position: relative; margin: 0; }
+.csd-kachel .vba-card__media { aspect-ratio: 1; }
+.csd-kachel .vba-card__title a::after { content: ""; position: absolute; inset: 0; }
+.csd-kachel:hover .vba-card__title a { text-decoration: underline; }
+@media (max-width: 600px) { .csd-kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; } }
+
 .vba-pages ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 52px 0 0; padding: 0; }
 .vba-pages .page-numbers {
 	box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-width: 46px; height: 46px; padding: 0 12px;

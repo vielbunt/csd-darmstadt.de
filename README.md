@@ -87,6 +87,10 @@ If the artwork itself changes one day, export it with the date as outlines (like
 
 "Alle Beiträge" (`/beitraege/`, set as posts page), categories, tags and search use `inc/archive.php`: tiles in sharepic format 4:5 (`contain`, nothing gets cut off), filter buttons for the most used categories, 12 posts per page and a proper pagination. The front page links "Alle Beiträge →" and "Ältere Beiträge →" lead there.
 
+## Pages as tiles (mottos, Rückblick)
+
+Block "CSD: Seiten als Kacheln" (`inc/kacheln.php`): per tile a small line (the year), a title and a link, the picture comes from the linked page. New motto: open the page, "Kachel vorne hinzufügen", done. The same file redirects the old addresses `/ansprechpersonen/`, `/spenden/` and `/shop/` once those pages are drafts.
+
 ## Categories and featured images
 
 - Every post has "News" plus one topic: Programm, Fotos & Rückblick, Aktionswoche, Motto, Mitmachen & Unterstützen, Andere CSDs, Verein, else CSD Allgemein. New posts get that automatically on publish if no topic was picked (`inc/categorize.php`). Cleanup of all posts in October 2026, backup in the option `csd_kategorien_backup`.

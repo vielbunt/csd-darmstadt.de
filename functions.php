@@ -22,6 +22,7 @@ require_once get_stylesheet_directory() . '/inc/categorize.php';
 require_once get_stylesheet_directory() . '/inc/thumbnails.php';
 require_once get_stylesheet_directory() . '/inc/perf.php';
 require_once get_stylesheet_directory() . '/inc/embeds.php';
+require_once get_stylesheet_directory() . '/inc/kacheln.php';
 
 /* search engines: archives out, per-page switch and excerpts for pages, see inc/seo.php */
 vbarchive_setup( 'csd' );
@@ -615,6 +616,15 @@ function csd_block_feed( $attributes = array() ) {
 		return '<p class="vb-empty">' . esc_html__( 'Noch keine weiteren Beiträge.', 'csd-darmstadt' ) . '</p>';
 	}
 
+	if ( isset( $attributes['layout'] ) && 'grid' === $attributes['layout'] ) {
+		$all = vbarchive_posts_page_url();
+		$out = '<div class="vba-grid">';
+		foreach ( $query->posts as $n => $wp_post ) {
+			$out .= vbarchive_card( $wp_post, $n + 8 ); // + 8: below the fold, so load the pictures lazily
+		}
+		return $out . '</div><p class="vb-feed__next-wrap"><a class="vb-feed__next" href="' . esc_url( $all ? $all : home_url( '/category/news/' ) ) . '">Alle Beiträge →</a></p>';
+	}
+
 	$out = '<div class="vb-feed">';
 	foreach ( $query->posts as $wp_post ) {
 		$url     = get_permalink( $wp_post );
@@ -958,7 +968,10 @@ function csd_register_blocks() {
 		'render_callback' => 'csd_block_events',
 	) ) );
 	register_block_type( 'csd/feed', array_merge( $common, array(
-		'attributes'      => array( 'limit' => array( 'type' => 'number', 'default' => 6 ) ),
+		'attributes'      => array(
+			'limit'  => array( 'type' => 'number', 'default' => 6 ),
+			'layout' => array( 'type' => 'string', 'default' => 'list' ), // "grid": tiles like "Alle Beiträge"
+		),
 		'render_callback' => 'csd_block_feed',
 	) ) );
 	register_block_type( 'csd/logo', array_merge( $common, array(

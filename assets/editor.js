@@ -287,7 +287,42 @@
 	}
 
 	registerPlain( 'csd/events',      __( 'CSD: Aktuelles',          'csd-darmstadt' ), 'calendar-alt' );
-	registerPlain( 'csd/feed',        __( 'CSD: Alle Ankündigungen', 'csd-darmstadt' ), 'list-view'    );
+	registerPlain( 'csd/feed',        __( 'CSD: Alle Ankündigungen', 'csd-darmstadt' ), 'list-view',    { limit: { type: 'number', default: 6 }, layout: { type: 'string', default: 'list' } } );
+
+	/* tiles that link to our own pages (inc/kacheln.php) */
+	blocks.registerBlockType( 'csd/kacheln', {
+		apiVersion: 3, title: __( 'CSD: Seiten als Kacheln', 'csd-darmstadt' ), category: 'widgets', icon: 'grid-view',
+		description: __( 'Kacheln zu eigenen Seiten. Das Bild kommt von der verlinkten Seite.', 'csd-darmstadt' ),
+		supports: { html: false },
+		attributes: { items: { type: 'array', default: [] } },
+		edit: function ( props ) {
+			var items = props.attributes.items || [];
+			function save( list ) { props.setAttributes( { items: list } ); }
+			function field( i, key, label ) {
+				return el( components.TextControl, { label: label, value: items[ i ][ key ] || '', onChange: function ( v ) {
+					var p = {}; p[ key ] = v;
+					save( items.map( function ( x, n ) { return n === i ? Object.assign( {}, x, p ) : x; } ) );
+				} } );
+			}
+			return el( 'div', blockEditor.useBlockProps(),
+				el( blockEditor.InspectorControls, {},
+					items.map( function ( it, i ) {
+						return el( components.PanelBody, { key: i, title: ( it.kicker ? it.kicker + ': ' : '' ) + ( it.label || __( 'Neue Kachel', 'csd-darmstadt' ) ), initialOpen: false },
+							field( i, 'kicker', __( 'Kleine Zeile, z. B. das Jahr', 'csd-darmstadt' ) ),
+							field( i, 'label', __( 'Titel', 'csd-darmstadt' ) ),
+							field( i, 'url', __( 'Link', 'csd-darmstadt' ) ),
+							el( components.Button, { variant: 'link', isDestructive: true, onClick: function () { save( items.filter( function ( x, n ) { return n !== i; } ) ); } }, __( 'Kachel entfernen', 'csd-darmstadt' ) )
+						);
+					} ),
+					el( components.PanelBody, { title: __( 'Neu', 'csd-darmstadt' ), initialOpen: true },
+						el( components.Button, { variant: 'secondary', onClick: function () { save( [ { kicker: '', label: '', url: '' } ].concat( items ) ); } }, __( 'Kachel vorne hinzufügen', 'csd-darmstadt' ) )
+					)
+				),
+				items.length ? el( components.Disabled, {}, el( ssr, { block: 'csd/kacheln', attributes: props.attributes, httpMethod: 'POST' } ) ) : el( 'p', {}, __( 'Rechts in der Seitenleiste Kacheln hinzufügen.', 'csd-darmstadt' ) )
+			);
+		},
+		save: function () { return null; }
+	} );
 	registerPlain( 'csd/logo',        __( 'CSD: Logo',               'csd-darmstadt' ), 'flag',         { variant: { type: 'string' } } );
 	registerPlain( 'csd/footerlinks', __( 'CSD: Footer-Links',       'csd-darmstadt' ), 'editor-ul'    );
 	registerPlain( 'csd/archive',     __( 'CSD: Beitragsübersicht', 'csd-darmstadt' ), 'grid-view' );
